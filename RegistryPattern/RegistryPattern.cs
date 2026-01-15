@@ -14,8 +14,11 @@
   public void Export(string fileType){
     try{
       exporter[fileType]();
-    } catch(Exception){
-      Console.WriteLine($"{fileType} not registered");
+    } catch(Exception error){
+      Console.ForegroundColor = ConsoleColor.Red;
+      Console.Error.WriteLine(error);
+      Console.ResetColor();
+      Console.WriteLine($"Filetype '{fileType}' not registered");
     }
   }
 }
